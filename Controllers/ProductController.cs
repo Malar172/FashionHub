@@ -3,16 +3,20 @@ using FashionHub.Data;
 using FashionHub.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
-
+using FashionHub.Services;
 namespace FashionHub.Controllers
 {
     public class ProductsController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly CurrencyService _currencyService;
 
-        public ProductsController(ApplicationDbContext context)
+        public ProductsController(
+            ApplicationDbContext context,
+            CurrencyService currencyService)
         {
             _context = context;
+            _currencyService = currencyService;
         }
 
         // Customer Product Pages
@@ -34,6 +38,8 @@ namespace FashionHub.Controllers
             }
 
             ViewBag.SearchTerm = q;
+            ViewData["EurRate"] = await _currencyService.GetSekToEurRateAsync();
+
             return View(await products.ToListAsync());
         }
 

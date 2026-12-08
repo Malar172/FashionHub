@@ -1,0 +1,52 @@
+﻿@model IEnumerable<FashionHub.Models.Order>
+
+@{
+    ViewData["Title"] = "My Orders | FashionHub";
+}
+
+<div class="container py-5">
+    <h1>My Orders</h1>
+    <p>Check the status of your FashionHub orders here.</p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info" role="status">
+            You have not placed any orders yet.
+        </div>
+
+        <a asp-controller="Products" asp-action="Index"
+           class="btn btn-primary">
+            Browse products
+        </a>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                           <td>
+                            <a asp-controller="Orders"
+                               asp-action="Details"
+                     asp-route-id="@order.Id">
+                    #@order.Id
+                       </a>
+                       </td>
+                            <td>@order.CreateDate.ToString("dd MMM yyyy")</td>
+                            <td>@(order.OrderStatus?.StatusName ?? "Status unavailable")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

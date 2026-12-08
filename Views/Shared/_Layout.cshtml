@@ -23,7 +23,7 @@
 <body>
 
     <header>
-       <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+       <nav class="navbar navbar-expand-xl navbar-light bg-white border-bottom">
     <div class="container-fluid">
 
         <!-- Logo -->
@@ -121,17 +121,22 @@
 </form>
 
     @if (User.Identity?.IsAuthenticated == true)
-    {
-        <span class="fh-account-label">My Account</span>
-
-        <form asp-area="Identity"
-              asp-page="/Account/Logout"
-              asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
-              method="post"
-              class="fh-logout-form">
-            <button type="submit" class="fh-logout-button">Log out</button>
-        </form>
-    }
+{
+    <span class="fh-account-label">My Account</span>
+<a asp-controller="Orders"
+   asp-action="Index"
+   class="fh-orders-link"
+   title="View your orders">
+    My Orders
+</a>
+    <form asp-area="Identity"
+          asp-page="/Account/Logout"
+          asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
+          method="post"
+          class="fh-logout-form">
+        <button type="submit" class="fh-logout-button">Log out</button>
+    </form>
+}
     else
     {
         <a asp-area="Identity"

@@ -1,6 +1,7 @@
 using FashionHub.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using FashionHub.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,7 +19,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
-
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<FashionHub.Services.CurrencyService>(
+    client => client.Timeout = TimeSpan.FromSeconds(5));
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

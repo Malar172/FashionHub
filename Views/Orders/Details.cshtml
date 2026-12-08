@@ -1,0 +1,64 @@
+﻿@model FashionHub.Models.Order
+
+@{
+    ViewData["Title"] = $"Order #{Model.Id} | FashionHub";
+
+    var details = ViewData["OrderDetails"]
+        as List<FashionHub.Models.OrderDetail>
+        ?? new List<FashionHub.Models.OrderDetail>();
+
+    var total = details.Sum(d => d.UnitPrice * d.Quantity);
+}
+
+<div class="container py-5">
+    <a asp-controller="Orders" asp-action="Index">
+        ← Back to My Orders
+    </a>
+
+    <h1 class="mt-4">Order #@Model.Id</h1>
+
+    <p>
+        Placed: @Model.CreateDate.ToString("dd MMM yyyy")<br />
+        Status:
+        <strong>@(Model.OrderStatus?.StatusName ?? "Status unavailable")</strong>
+    </p>
+
+    @if (details.Count == 0)
+    {
+        <p>No items were found for this order.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price at order time</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in details)
+                    {
+                        <tr>
+                            <td>@(item.Product?.ProductName ?? "Product unavailable")</td>
+                            <td>SEK @item.UnitPrice.ToString("0.00")</td>
+                            <td>@item.Quantity</td>
+                            <td>
+                                SEK @((item.UnitPrice * item.Quantity).ToString("0.00"))
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <p class="text-end">
+            <strong>Total: SEK @total.ToString("0.00")</strong>
+        </p>
+    }
+
+    <p>No payment has been taken while this order is pending payment.</p>
+</div>

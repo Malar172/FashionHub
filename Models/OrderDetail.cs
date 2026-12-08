@@ -18,7 +18,8 @@ namespace FashionHub.Models
         public int Quantity { get; set; }
 
         [Required]
-        public double UnitPrice { get; set; }
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal UnitPrice { get; set; }
 
         public Order Order { get; set; }
 

@@ -785,3 +785,61 @@ select:focus {
         width: 145px;
     }
 }
+
+/* Compact, aligned FashionHub navigation */
+header .navbar .navbar-nav .nav-link {
+    white-space: nowrap;
+}
+
+header .fashion-icons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+    header .fashion-icons .fh-nav-search {
+        display: flex;
+        align-items: center;
+        flex: 0 1 190px;
+        min-width: 130px;
+        margin: 0;
+    }
+
+    header .fashion-icons .fh-account-label,
+    header .fashion-icons .fh-orders-link {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        color: #fffaf4 !important;
+        font-size: 13px !important;
+        font-weight: 500;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+        header .fashion-icons .fh-orders-link:hover {
+            color: #f4d9a0 !important;
+        }
+
+    header .fashion-icons .fh-logout-form {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    header .fashion-icons .fh-logout-button {
+        white-space: nowrap;
+    }
+
+@media (max-width: 1199px) {
+    header .fashion-icons {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        padding: 14px 0;
+    }
+
+        header .fashion-icons .fh-nav-search {
+            flex-basis: 220px;
+        }
+}

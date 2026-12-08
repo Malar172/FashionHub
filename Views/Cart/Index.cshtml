@@ -26,8 +26,11 @@
         <div class="fh-cart-empty">
             <h2>Your bag is waiting for something lovely.</h2>
             <p>Explore the collection and find your next favorite.</p>
-            <a asp-controller="Products" asp-action="Index"
-               class="fh-cart-button">Explore products →</a>
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="fh-cart-button">
+                Explore products →
+            </a>
         </div>
     }
     else
@@ -58,6 +61,7 @@
                             <span class="fh-cart-item-label">
                                 FASHIONHUB COLLECTION
                             </span>
+
                             <h2>@(product?.ProductName ?? "Product unavailable")</h2>
                             <p>@(product?.Brand ?? "")</p>
 
@@ -67,11 +71,15 @@
                                       method="post"
                                       class="fh-cart-quantity-form">
                                     @Html.AntiForgeryToken()
+
                                     <input type="hidden"
                                            name="cartItemId"
                                            value="@item.Id" />
 
-                                    <label for="quantity-@item.Id">Quantity</label>
+                                    <label for="quantity-@item.Id">
+                                        Quantity
+                                    </label>
+
                                     <input id="quantity-@item.Id"
                                            type="number"
                                            name="quantity"
@@ -79,6 +87,7 @@
                                            min="1"
                                            max="@(product?.Stock ?? 1)"
                                            required />
+
                                     <button type="submit">Update</button>
                                 </form>
 
@@ -88,9 +97,11 @@
                                       asp-action="Remove"
                                       method="post">
                                     @Html.AntiForgeryToken()
+
                                     <input type="hidden"
                                            name="cartItemId"
                                            value="@item.Id" />
+
                                     <button type="submit"
                                             class="fh-cart-remove">
                                         Remove
@@ -105,8 +116,11 @@
                     </article>
                 }
 
-                <a asp-controller="Products" asp-action="Index"
-                   class="fh-cart-continue">← Continue shopping</a>
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="fh-cart-continue">
+                    ← Continue shopping
+                </a>
             </section>
 
             <aside class="fh-cart-summary" aria-label="Order summary">
@@ -125,8 +139,23 @@
 
                 <p>Shipping and payment are not available yet.</p>
 
-                <a asp-controller="Products" asp-action="Index"
-                   class="fh-cart-button">Continue shopping →</a>
+                <form asp-controller="Orders"
+                      asp-action="Place"
+                      method="post">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="fh-cart-button"
+                            onclick="return confirm('Create an unpaid test order from your bag? No payment will be taken.');">
+                        Place test order — no payment
+                    </button>
+                </form>
+
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="fh-cart-button">
+                    Continue shopping →
+                </a>
             </aside>
         </div>
     }

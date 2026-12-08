@@ -1,6 +1,8 @@
 @model IEnumerable<FashionHub.Models.Product>
+
 @{
     ViewData["Title"] = "Products | FashionHub";
+    decimal? eurRate = ViewData["EurRate"] as decimal?;
 }
 <main class="fh-catalog">
     <section class="fh-catalog-intro">
@@ -65,12 +67,20 @@
 
         <div class="fh-product-info">
             <div class="fh-product-title-row">
-                <h2>@product.ProductName</h2>
-                <span class="fh-product-price">
-                    SEK @product.Price.ToString("0.00")
-                </span>
-            </div>
-            <p>@product.Description</p>
+               <h2>@product.ProductName</h2>
+    <span class="fh-product-price">
+        SEK @product.Price.ToString("0.00")
+    </span>
+</div>
+
+@if (eurRate.HasValue)
+{
+    <small class="fh-eur-price">
+        Approx. EUR @((product.Price * eurRate.Value).ToString("0.00"))
+    </small>
+}
+
+<p>@product.Description</p>
             <form asp-controller="Cart" asp-action="Add" method="post">
     @Html.AntiForgeryToken()
     <input type="hidden" name="productId" value="@product.Id" />
