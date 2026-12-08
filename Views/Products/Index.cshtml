@@ -1,0 +1,100 @@
+@model IEnumerable<FashionHub.Models.Product>
+@{
+    ViewData["Title"] = "Products | FashionHub";
+}
+<main class="fh-catalog">
+    <section class="fh-catalog-intro">
+        <span class="fh-catalog-eyebrow">The FashionHub edit</span>
+        <h1>Pieces to live in.</h1>
+        <p>Thoughtful finds, timeless details, and everyday favorites—selected to make your style feel like you.</p>
+    </section>
+
+    <section class="fh-catalog-tools" aria-label="Find products">
+        <label class="fh-category-select-label" for="categoryFilter">Browse</label>
+        <select id="categoryFilter" class="fh-category-select" aria-label="Browse product category">
+            <option value="all">All categories</option>
+            <option value="NewArrivals">New arrivals</option>
+            <option value="Dresses">Dresses</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Bags">Bags</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Watches">Watches</option>
+            <option value="Accessories">Accessories</option>
+        </select>
+        <form class="fh-search" id="productSearchForm" role="search">
+            <label class="visually-hidden" for="productSearch">Search products</label>
+            <input type="search" id="productSearch" placeholder="Search the collection…" autocomplete="off" />
+            <button type="submit" aria-label="Search">Search <span>→</span></button>
+        </form>
+    </section>
+
+    <div class="fh-catalog-toolbar">
+       
+        <span class="fh-sort-note">Curated for right now</span>
+    </div>
+    @if (TempData["CartMessage"] is string cartMessage)
+{
+    <div class="alert alert-info" role="status">
+        @cartMessage
+    </div>
+}
+    <section class="fh-product-grid" id="productGrid" aria-label="FashionHub products">
+        @foreach (var product in Model)
+{
+    var imagePath = product.ImageUrl?.Trim();
+    var searchText = $"{product.ProductName} {product.Brand} {product.Description} {product.Category?.CategoryName}";
+
+    <article class="fh-product-card" data-search="@searchText.ToLowerInvariant()">
+        <div class="fh-product-image-wrap">
+            @if (!string.IsNullOrWhiteSpace(imagePath))
+            {
+                <img class="fh-product-image"
+                     src="@Url.Content(imagePath)"
+                     alt="@product.ProductName"
+                     loading="lazy" />
+            }
+            else
+            {
+                <span>Image unavailable</span>
+            }
+
+            <span class="fh-product-badge">
+                @(product.Category?.CategoryName ?? "FashionHub")
+            </span>
+        </div>
+
+        <div class="fh-product-info">
+            <div class="fh-product-title-row">
+                <h2>@product.ProductName</h2>
+                <span class="fh-product-price">
+                    SEK @product.Price.ToString("0.00")
+                </span>
+            </div>
+            <p>@product.Description</p>
+            <form asp-controller="Cart" asp-action="Add" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="productId" value="@product.Id" />
+    <button type="submit" disabled="@(product.Stock < 1)">
+        @(product.Stock < 1 ? "Out of stock" : "Add to cart")
+    </button>
+</form>
+        </div>
+    </article>
+}
+       
+    </section>
+    <p class="fh-no-results" id="noResults" hidden>No pieces found. Try another search.</p>
+    <section class="fh-catalog-note">
+        <span>FASHIONHUB · STYLE, MADE PERSONAL</span>
+        <p>Good style should feel effortless.</p>
+        <a asp-controller="Products" asp-action="NewArrivals">Discover what's new →</a>
+    </section>
+</main>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/fashionhub-products.css" asp-append-version="true" />
+}
+@section Scripts {
+    <script src="~/js/fashionhub-products.js" asp-append-version="true"></script>
+    
+}

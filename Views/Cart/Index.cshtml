@@ -1,0 +1,139 @@
+﻿@model IEnumerable<FashionHub.Models.ShoppingCart>
+
+@{
+    ViewData["Title"] = "Shopping Bag | FashionHub";
+
+    var items = Model.ToList();
+    var total = items.Sum(item =>
+        (item.Product?.Price ?? 0m) * item.Quantity);
+    var itemCount = items.Sum(item => item.Quantity);
+}
+
+<div class="fh-cart">
+    <div class="fh-cart-heading">
+        <span>YOUR FASHIONHUB EDIT</span>
+        <h1>Your shopping bag</h1>
+        <p>@itemCount item@(itemCount == 1 ? "" : "s") in your bag</p>
+    </div>
+
+    @if (TempData["CartMessage"] is string cartMessage)
+    {
+        <p class="fh-cart-message" role="status">@cartMessage</p>
+    }
+
+    @if (items.Count == 0)
+    {
+        <div class="fh-cart-empty">
+            <h2>Your bag is waiting for something lovely.</h2>
+            <p>Explore the collection and find your next favorite.</p>
+            <a asp-controller="Products" asp-action="Index"
+               class="fh-cart-button">Explore products →</a>
+        </div>
+    }
+    else
+    {
+        <div class="fh-cart-layout">
+            <section class="fh-cart-items" aria-label="Items in your bag">
+                @foreach (var item in items)
+                {
+                    var product = item.Product;
+                    var price = product?.Price ?? 0m;
+                    var imagePath = product?.ImageUrl?.Trim();
+
+                    <article class="fh-cart-item">
+                        <div class="fh-cart-image">
+                            @if (!string.IsNullOrWhiteSpace(imagePath))
+                            {
+                                <img src="@Url.Content(imagePath)"
+                                     alt="@(product?.ProductName ?? "Product")"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <span>Image unavailable</span>
+                            }
+                        </div>
+
+                        <div class="fh-cart-item-info">
+                            <span class="fh-cart-item-label">
+                                FASHIONHUB COLLECTION
+                            </span>
+                            <h2>@(product?.ProductName ?? "Product unavailable")</h2>
+                            <p>@(product?.Brand ?? "")</p>
+
+                            <div class="fh-cart-item-detail">
+                                <form asp-controller="Cart"
+                                      asp-action="UpdateQuantity"
+                                      method="post"
+                                      class="fh-cart-quantity-form">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden"
+                                           name="cartItemId"
+                                           value="@item.Id" />
+
+                                    <label for="quantity-@item.Id">Quantity</label>
+                                    <input id="quantity-@item.Id"
+                                           type="number"
+                                           name="quantity"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           max="@(product?.Stock ?? 1)"
+                                           required />
+                                    <button type="submit">Update</button>
+                                </form>
+
+                                <span>SEK @price.ToString("0.00") each</span>
+
+                                <form asp-controller="Cart"
+                                      asp-action="Remove"
+                                      method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden"
+                                           name="cartItemId"
+                                           value="@item.Id" />
+                                    <button type="submit"
+                                            class="fh-cart-remove">
+                                        Remove
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <strong class="fh-cart-subtotal">
+                            SEK @((price * item.Quantity).ToString("0.00"))
+                        </strong>
+                    </article>
+                }
+
+                <a asp-controller="Products" asp-action="Index"
+                   class="fh-cart-continue">← Continue shopping</a>
+            </section>
+
+            <aside class="fh-cart-summary" aria-label="Order summary">
+                <span class="fh-cart-summary-label">YOUR ORDER</span>
+                <h2>Order summary</h2>
+
+                <div class="fh-cart-summary-row">
+                    <span>Items (@itemCount)</span>
+                    <span>SEK @total.ToString("0.00")</span>
+                </div>
+
+                <div class="fh-cart-summary-row fh-cart-total">
+                    <strong>Total</strong>
+                    <strong>SEK @total.ToString("0.00")</strong>
+                </div>
+
+                <p>Shipping and payment are not available yet.</p>
+
+                <a asp-controller="Products" asp-action="Index"
+                   class="fh-cart-button">Continue shopping →</a>
+            </aside>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/fashionhub-cart.css"
+          asp-append-version="true" />
+}

@@ -1,0 +1,68 @@
+@model IEnumerable<FashionHub.Models.Product>
+
+@{
+    ViewData["Title"] = "Bags | FashionHub";
+}
+
+<main class="fh-catalog">
+    <section class="fh-catalog-intro">
+        <span class="fh-catalog-eyebrow">THE FASHIONHUB EDIT</span>
+        <h1>Bags</h1>
+        <p>Everyday companions and considered finishing touches.</p>
+    </section>
+
+    <div class="fh-catalog-toolbar">
+        <p>@Model.Count() bags in the collection</p>
+        <a asp-controller="Products" asp-action="Index">
+            View all products →
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <p>No bags have been added yet.</p>
+    }
+    else
+    {
+        <section class="fh-product-grid" aria-label="Bags">
+            @foreach (var product in Model)
+            {
+                var imagePath = product.ImageUrl?.Trim();
+
+                <article class="fh-product-card">
+                    <div class="fh-product-image-wrap">
+                        @if (!string.IsNullOrWhiteSpace(imagePath))
+                        {
+                            <img class="fh-product-image"
+                                 src="@Url.Content(imagePath)"
+                                 alt="@product.ProductName"
+                                 loading="lazy" />
+                        }
+                        else
+                        {
+                            <span>Image unavailable</span>
+                        }
+
+                        <span class="fh-product-badge">Bags</span>
+                    </div>
+
+                    <div class="fh-product-info">
+                        <div class="fh-product-title-row">
+                            <h2>@product.ProductName</h2>
+                            <span class="fh-product-price">
+                                SEK @product.Price.ToString("0.00")
+                            </span>
+                        </div>
+                        <p>@product.Description</p>
+                    </div>
+                </article>
+            }
+        </section>
+    }
+</main>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/fashionhub-products.css"
+          asp-append-version="true" />
+}

@@ -1,0 +1,105 @@
+@model IEnumerable<FashionHub.Models.Product>
+
+@{
+    ViewData["Title"] = "Accessories | FashionHub";
+}
+
+<main class="fh-collections-page">
+    <section class="fh-collection-heading">
+        <span class="fh-collection-eyebrow">The details make the look</span>
+        <h1>Accessories<span>.</span></h1>
+        <p>Finishing touches chosen to bring your own point of view to every outfit.</p>
+    </section>
+
+    <nav class="fh-collection-tabs" aria-label="Shop collections">
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Index">All products</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="NewArrivals">New arrivals</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Jackets">Jackets</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Dresses">Dresses</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Bags">Bags</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Shoes">Shoes</a>
+        <a class="fh-collection-tab"
+           asp-controller="Products" asp-action="Watches">Watches</a>
+        <a class="fh-collection-tab is-current"
+           asp-controller="Products" asp-action="Accessories"
+           aria-current="page">Accessories</a>
+    </nav>
+
+    <div class="fh-collection-toolbar">
+        <p>
+            <strong class="fh-visible-count">@Model.Count()</strong>
+            pieces in this edit
+        </p>
+        <label class="fh-collection-search">
+            <span aria-hidden="true">⌕</span>
+            <input type="search"
+                   placeholder="Search this collection"
+                   aria-label="Search this collection" />
+        </label>
+    </div>
+
+    <section class="fh-collection-grid" aria-label="Accessories products">
+        @foreach (var product in Model)
+        {
+            var imagePath = product.ImageUrl?.Trim();
+
+            var searchText =
+                $"{product.ProductName} {product.Brand} {product.Description} {product.Category?.CategoryName}"
+                .ToLowerInvariant();
+
+            <article class="fh-collection-card" data-search="@searchText">
+                <div class="fh-collection-image-wrap">
+                    @if (!string.IsNullOrWhiteSpace(imagePath))
+                    {
+                        <img src="@Url.Content(imagePath)"
+                             alt="@product.ProductName"
+                             loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>Image unavailable</span>
+                    }
+
+                    <span class="fh-collection-badge">FashionHub edit</span>
+                </div>
+
+                <div class="fh-collection-info">
+                    <div class="fh-collection-title-row">
+                        <h2>@product.ProductName</h2>
+                        <strong>SEK @product.Price.ToString("0.00")</strong>
+                    </div>
+                    <p>@product.Description</p>
+                </div>
+            </article>
+        }
+    </section>
+
+    <p class="fh-collection-empty" hidden>
+        No products match that search. Try another term.
+    </p>
+
+    <section class="fh-collection-footer-note">
+        <span>FASHIONHUB · STYLE, MADE PERSONAL</span>
+        <p>Good style should feel effortless.</p>
+        <a asp-controller="Products" asp-action="Index">
+            Explore all products <span>→</span>
+        </a>
+    </section>
+</main>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/fashionhub-collections.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/fashionhub-collections.js"
+            asp-append-version="true"></script>
+}

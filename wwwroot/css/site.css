@@ -1,0 +1,787 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+.navbar-brand img {
+    height: 90px;
+    width: auto;
+}
+.navbar {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.hero-section {
+    min-height: 500px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        transition: 0.3s;
+    }
+.logo {
+    height: 70px;
+    width: auto;
+}
+.hero-section {
+    background-image: url('/images/fashionbanner.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 650px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    font-family: Georgia, serif;
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.hero-content {
+    margin-top: 300px;
+}
+
+/* Logo hover */
+.navbar-brand img {
+    height: 90px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+    .navbar-brand img:hover {
+        transform: scale(1.05);
+    }
+
+/* Navbar background */
+.navbar {
+    background: linear-gradient(90deg, #ff6b9d, #c44569, #6c5ce7) !important;
+}
+
+    /* Menu links */
+    .navbar .nav-link {
+        color: white !important;
+        font-weight: 600;
+        margin-right: 15px;
+        transition: 0.3s;
+    }
+
+        /* Hover effect */
+        .navbar .nav-link:hover {
+            color: #ffeaa7 !important;
+            transform: translateY(-2px);
+        }
+
+        /* Active page */
+        .navbar .nav-link.active {
+            color: #ffeaa7 !important;
+        }
+
+/* Search button */
+.btn-outline-dark {
+    border-color: white;
+    color: white;
+}
+
+    .btn-outline-dark:hover {
+        background-color: white;
+        color: #c44569;
+    }
+
+/* Search input */
+.form-control {
+    border-radius: 20px;
+}
+
+/* Admin badge */
+.badge.bg-danger {
+    background: #ff7675 !important;
+}
+/* Bigger search area */
+.navbar form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Search input */
+.navbar .form-control {
+    width: 250px;
+    min-width: 250px;
+    height: 45px;
+    border-radius: 25px;
+    background-color: white;
+}
+
+/* Search button */
+.navbar .btn {
+    height: 45px;
+    padding: 0 25px;
+    border-radius: 25px;
+    font-weight: 600;
+}
+.navbar-nav .nav-link {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.navbar-brand img {
+    height: 60px !important;
+}
+
+.navbar .form-control {
+    width: 250px !important;
+}
+
+.navbar {
+    background: #3e2723 !important; /* dark coffee brown */
+}
+
+    .navbar .nav-link {
+        color: #f5e6d3 !important;
+        font-weight: 600;
+    }
+
+        .navbar .nav-link:hover {
+            color: #d4af37 !important; /* gold */
+        }
+
+.navbar-brand img {
+    height: 70px !important;
+}
+
+.navbar .form-control {
+    width: 260px;
+    border-radius: 25px;
+    background: #fff;
+}
+
+.navbar .btn {
+    background-color: #d4af37;
+    border-color: #d4af37;
+    color: white;
+    border-radius: 25px;
+}
+/* FEATURED PRODUCTS */
+
+.card {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+/* Product Images */
+.card-img-top {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Card Content */
+.card-body {
+    text-align: center;
+    padding: 25px;
+}
+
+    .card-title,
+    .card-body h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #1f1f1f;
+    }
+
+    .card-body p {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #4a3f35;
+    }
+
+
+/* FashionHub Gold Button */
+.btn-warning {
+    background: linear-gradient( 135deg, #FFD700, #D4AF37, #B8860B ) !important;
+    border: none !important;
+    color: white !important;
+    padding: 12px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 30px;
+}
+
+    .btn-warning:hover {
+        background: linear-gradient( 135deg, #FFE082, #FFD700, #DAA520 ) !important;
+    }
+.product-image {
+    height: 350px;
+    background: #f8f8f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .product-image img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+.card-img-top {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.form-select,
+.form-control {
+    height: 45px;
+}
+
+.btn-dark {
+    height: 45px;
+}
+
+.card-body h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    color: #4a3f35;
+    font-weight: 600;
+}
+.dropdown-menu {
+    background-color: #4a2c2a !important;
+    border: none;
+    border-radius: 10px;
+}
+
+.dropdown-item {
+    color: #f4d03f !important; /* Gold */
+    font-weight: 500;
+}
+
+    .dropdown-item:hover {
+        background-color: #6b3f3f !important;
+        color: #ffffff !important;
+    }
+
+    .dropdown-item:focus {
+        background-color: #6b3f3f !important;
+        color: #ffffff !important;
+    }
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background-color: white;
+    padding: 10px;
+}
+
+.fashion-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: auto;
+}
+
+    .fashion-icons a {
+        color: white !important;
+        font-size: 1.8rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .fashion-icons a:hover {
+            color: #FFD700 !important; /* Golden Yellow */
+        }
+.navbar-nav .nav-link {
+    color: white !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+    .navbar-nav .nav-link:hover {
+        color: #FFD700 !important; /* Golden Yellow */
+    }
+
+
+/* FashionHub Jackets and New Arrivals */
+.fh-shop-page {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 5vw, 76px) 65px;
+    color: #30231f;
+}
+
+.fh-shop-heading {
+    text-align: center;
+    padding: 48px 12px 28px;
+}
+
+    .fh-shop-heading > span,
+    .fh-new-info > span {
+        color: #9b7549;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .2em;
+    }
+
+    .fh-shop-heading h1 {
+        margin: 12px 0;
+        color: #3e2723;
+        font: 400 clamp(40px, 5vw, 62px) Georgia, "Times New Roman", serif;
+    }
+
+    .fh-shop-heading p {
+        max-width: 620px;
+        margin: auto;
+        color: #7e7168;
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+.fh-shop-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid #e8e0d7;
+    padding-bottom: 15px;
+    margin-bottom: 22px;
+}
+
+    .fh-shop-tabs a {
+        padding: 9px 12px;
+        color: #69584d;
+        font-size: 9px;
+        letter-spacing: .08em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+        .fh-shop-tabs a:hover,
+        .fh-shop-tabs a.active {
+            background: #3e2723;
+            color: #fffaf4;
+        }
+
+.fh-shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.fh-shop-card,
+.fh-new-card {
+    background: #fffdfa;
+}
+
+    .fh-shop-card > img,
+    .fh-new-card > img {
+        display: block;
+        width: 100%;
+        aspect-ratio: .8;
+        object-fit: cover;
+        background: #eee7df;
+    }
+
+.fh-shop-info,
+.fh-new-info {
+    padding: 13px 3px;
+}
+
+    .fh-shop-info > span {
+        color: #9b7549;
+        font-size: 8px;
+        letter-spacing: .13em;
+    }
+
+    .fh-shop-info h2,
+    .fh-new-info h3 {
+        margin: 7px 0;
+        color: #392920;
+        font: 400 19px Georgia, "Times New Roman", serif;
+    }
+
+    .fh-shop-info p,
+    .fh-new-info p {
+        margin: 0;
+        color: #7e7168;
+        font-size: 10px;
+    }
+
+    .fh-new-info > span {
+        font-size: 8px;
+    }
+
+@media (max-width: 700px) {
+    .fh-shop-page {
+        padding: 0 15px 45px;
+    }
+
+    .fh-shop-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 11px;
+    }
+
+    .fh-shop-tabs {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+    }
+
+        .fh-shop-tabs a {
+            white-space: nowrap;
+        }
+}
+
+.fh-account-name,
+.fh-logout-button {
+    color: #fff;
+    font-size: 14px;
+}
+
+.fh-logout-form {
+    display: inline;
+}
+
+
+.fh-account {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    white-space: nowrap;
+}
+
+.fh-account-label {
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.fh-logout-button {
+    padding: 7px 12px;
+    border: 1px solid #d7b678;
+    background: transparent;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+    .fh-logout-button:hover {
+        background: #d7b678;
+        color: #38251f;
+    }
+
+@media (max-width: 700px) {
+    .fh-account {
+        gap: 8px;
+    }
+
+    .fh-account-label {
+        font-size: 12px;
+    }
+}
+
+/* Prevent horizontal overflow and keep the navbar contents visible */
+html,
+body {
+    overflow-x: hidden;
+}
+
+header .navbar .container-fluid {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+header .navbar-brand {
+    flex-shrink: 0;
+    margin-right: 24px;
+}
+
+    header .navbar-brand img {
+        display: block;
+        max-width: 110px;
+        height: auto;
+    }
+
+
+/* FashionHub palette: mocha, champagne, burnt amber, warm ivory */
+:root {
+    --fh-mocha: #5B4632;
+    --fh-mocha-deep: #3E3026;
+    --fh-champagne: #F4D9A0;
+    --fh-amber: #C8792C;
+    --fh-amber-dark: #A95F21;
+    --fh-ivory: #FBF7EF;
+    --fh-cream: #F4EBDD;
+    --fh-ink: #2D241E;
+    --fh-muted: #786A5B;
+    --fh-border: #E5D7C1;
+}
+
+/* Page background and text */
+body {
+    background-color: var(--fh-ivory);
+    color: var(--fh-ink);
+}
+
+/* Navbar */
+header .navbar,
+header .navbar.bg-white,
+header nav {
+    background-color: var(--fh-mocha-deep) !important;
+}
+
+header .navbar {
+    border-color: var(--fh-mocha) !important;
+}
+
+    header .navbar .nav-link,
+    header .navbar .navbar-brand,
+    header .navbar .fashion-icons a,
+    header .navbar .fh-account-label,
+    header .navbar .fh-logout-button {
+        color: var(--fh-ivory) !important;
+    }
+
+        header .navbar .nav-link:hover,
+        header .navbar .fashion-icons a:hover {
+            color: var(--fh-champagne) !important;
+        }
+
+    header .navbar .dropdown-menu {
+        background-color: var(--fh-mocha-deep);
+        border: 1px solid var(--fh-mocha);
+    }
+
+    header .navbar .dropdown-item {
+        color: var(--fh-champagne);
+    }
+
+        header .navbar .dropdown-item:hover,
+        header .navbar .dropdown-item:focus {
+            background-color: var(--fh-champagne);
+            color: var(--fh-mocha-deep);
+        }
+
+header .navbar-toggler {
+    border-color: var(--fh-champagne);
+}
+
+/* Main buttons */
+.btn-primary,
+.fh-cta,
+.fh-dark-button {
+    background-color: var(--fh-amber) !important;
+    border-color: var(--fh-amber) !important;
+    color: #fff !important;
+}
+
+    .btn-primary:hover,
+    .fh-cta:hover,
+    .fh-dark-button:hover {
+        background-color: var(--fh-amber-dark) !important;
+        border-color: var(--fh-amber-dark) !important;
+    }
+
+/* Homepage and collection colors */
+.fh-home,
+.fh-home-clean,
+.fh-collections-page,
+.fh-catalog,
+.fh-shop-page {
+    color: var(--fh-ink);
+}
+
+.fh-jacket-copy,
+.fh-featured,
+.fh-home-section,
+.fh-collection-footer-note,
+.fh-shop-footer {
+    background-color: var(--fh-ivory);
+}
+
+.fh-eyebrow,
+.fh-collection-eyebrow,
+.fh-shop-heading > span {
+    color: var(--fh-amber);
+}
+
+.fh-story,
+.fh-newsletter,
+.fh-home-signoff {
+    background-color: var(--fh-mocha-deep);
+}
+
+    .fh-story h2,
+    .fh-newsletter h2,
+    .fh-home-signoff p {
+        color: var(--fh-ivory);
+    }
+
+/* Selected category tabs */
+.fh-collection-tab.is-current,
+.fh-shop-tab.active {
+    background-color: var(--fh-mocha) !important;
+    border-color: var(--fh-mocha) !important;
+    color: var(--fh-ivory) !important;
+}
+
+/* Product labels and borders */
+.fh-collection-badge,
+.fh-shop-photo > span,
+.fh-product-badge {
+    background-color: var(--fh-champagne);
+    color: var(--fh-mocha-deep);
+}
+
+.fh-collection-search,
+.fh-shop-tools label,
+.fh-search {
+    border-color: var(--fh-border);
+}
+
+input:focus,
+select:focus {
+    outline-color: var(--fh-amber);
+}
+
+/* Account/logout styling */
+.fh-logout-button {
+    border: 1px solid var(--fh-champagne);
+    background: transparent;
+    color: var(--fh-ivory);
+}
+
+    .fh-logout-button:hover {
+        background: var(--fh-champagne);
+        color: var(--fh-mocha-deep);
+    }
+
+/* Mocha + champagne + burnt amber: FashionHub story section */
+.fh-story {
+    background: #5B4632 !important; /* mocha brown */
+}
+
+    .fh-story .fh-eyebrow {
+        color: #F4D9A0 !important; /* champagne gold */
+    }
+
+    .fh-story h2 {
+        color: #FBF7EF !important; /* warm ivory */
+    }
+
+        .fh-story h2 em {
+            color: #C8792C !important; /* burnt amber */
+        }
+
+.fh-story-copy p {
+    color: #F4EBDD !important;
+}
+
+.fh-story-link {
+    color: #F4D9A0 !important;
+    border-color: #C8792C !important;
+}
+
+.fh-story-mark {
+    color: #F4D9A0 !important;
+    opacity: 0.16 !important;
+}
+
+.fh-story-note {
+    color: #F4D9A0 !important;
+}
+
+.fashion-icons .fh-nav-search {
+    display: flex;
+    align-items: center;
+    width: 220px;
+    height: 40px;
+    border-bottom: 1px solid #F4D9A0;
+}
+
+    .fashion-icons .fh-nav-search input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 13px;
+    }
+
+        .fashion-icons .fh-nav-search input::placeholder {
+            color: #E5D7C1;
+        }
+
+    .fashion-icons .fh-nav-search button {
+        border: 0;
+        background: transparent;
+        color: #F4D9A0;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+@media (max-width: 700px) {
+    .fashion-icons .fh-nav-search {
+        width: 145px;
+    }
+}

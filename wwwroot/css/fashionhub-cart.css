@@ -1,0 +1,226 @@
+﻿body {
+}
+.fh-cart {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 48px 20px 80px;
+    color: #30231f;
+}
+
+.fh-cart-heading {
+    margin-bottom: 35px;
+}
+
+    .fh-cart-heading > span,
+    .fh-cart-summary-label,
+    .fh-cart-item-label {
+        color: #a07848;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .17em;
+    }
+
+    .fh-cart-heading h1 {
+        margin: 10px 0;
+        font: 400 clamp(38px, 5vw, 58px) Georgia, serif;
+        color: #3e2723;
+    }
+
+    .fh-cart-heading p {
+        color: #786a5b;
+        margin: 0;
+    }
+
+.fh-cart-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 48px;
+    align-items: start;
+}
+
+.fh-cart-item {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #e5d7c1;
+}
+
+    .fh-cart-item:last-of-type {
+        border-bottom: 1px solid #e5d7c1;
+    }
+
+.fh-cart-image {
+    width: 115px;
+    height: 140px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f4ebdd;
+    color: #786a5b;
+    font-size: 11px;
+    text-align: center;
+}
+
+    .fh-cart-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.fh-cart-item-info h2 {
+    margin: 8px 0 5px;
+    font: 400 23px Georgia, serif;
+    color: #3e2723;
+}
+
+.fh-cart-item-info p {
+    margin: 0 0 17px;
+    color: #786a5b;
+    font-size: 12px;
+}
+
+.fh-cart-item-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: 12px;
+    color: #5b4632;
+}
+
+.fh-cart-subtotal {
+    align-self: center;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.fh-cart-summary {
+    padding: 28px;
+    background: #f4ebdd;
+}
+
+    .fh-cart-summary h2 {
+        margin: 9px 0 26px;
+        font: 400 29px Georgia, serif;
+    }
+
+.fh-cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.fh-cart-total {
+    margin-top: 18px;
+    padding-top: 20px;
+    border-top: 1px solid #d2bfa5;
+    font-size: 16px;
+}
+
+.fh-cart-summary p {
+    margin: 23px 0;
+    color: #786a5b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.fh-cart-button {
+    display: block;
+    padding: 15px 18px;
+    background: #3e2723;
+    color: #fffaf4 !important;
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+    .fh-cart-button:hover {
+        background: #5b4632;
+    }
+
+.fh-cart-continue {
+    display: inline-block;
+    margin-top: 22px;
+    color: #5b4632;
+    text-decoration: none;
+    border-bottom: 1px solid #c49a59;
+    padding-bottom: 4px;
+}
+
+.fh-cart-empty {
+    padding: 65px 20px;
+    background: #f4ebdd;
+    text-align: center;
+}
+
+    .fh-cart-empty h2 {
+        font: 400 28px Georgia, serif;
+    }
+
+    .fh-cart-empty p {
+        color: #786a5b;
+    }
+
+    .fh-cart-empty .fh-cart-button {
+        display: inline-block;
+        margin-top: 14px;
+    }
+
+@media (max-width: 850px) {
+    .fh-cart-layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+}
+
+@media (max-width: 560px) {
+    .fh-cart {
+        padding: 30px 15px 60px;
+    }
+
+    .fh-cart-item {
+        grid-template-columns: 80px minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .fh-cart-image {
+        width: 80px;
+        height: 105px;
+    }
+
+    .fh-cart-item-info h2 {
+        font-size: 18px;
+    }
+
+    .fh-cart-subtotal {
+        grid-column: 2;
+        margin-top: -8px;
+    }
+}
+
+.fh-cart .fh-cart-quantity-form button {
+    padding: 7px 12px;
+    border: 1px solid #5b4632;
+    background: #5b4632;
+    color: #fff;
+    cursor: pointer;
+}
+
+.fh-cart .fh-cart-remove {
+    padding: 7px 12px;
+    border: 1px solid #b85b51;
+    background: transparent;
+    color: #9d4038;
+    cursor: pointer;
+}
+
+    .fh-cart .fh-cart-remove:hover {
+        background: #b85b51;
+        color: #fff;
+    }

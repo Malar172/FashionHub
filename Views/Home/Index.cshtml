@@ -1,0 +1,235 @@
+@{
+    ViewData["Title"] = "FashionHub | Style, made personal";
+}
+
+<div class="fh-home">
+    <section class="fh-hero" aria-label="FashionHub collections">
+    <div class="fh-carousel" data-fashion-carousel>
+
+        <article class="fh-slide is-active" aria-hidden="false">
+            <img src="@Url.Content("~/images/fashionhub-slide-autumn-tailoring.jpg")"
+                 alt="Tailored camel coat from the Autumn collection" />
+            <div class="fh-slide-copy">
+                <span>Autumn / Winter · FashionHub Studio</span>
+                <h1>The Autumn Edit</h1>
+                <p>Tailored layers. Considered details. Made for cooler days.</p>
+                <a asp-controller="Products" asp-action="NewArrivals" class="fh-cta">
+                    Explore new arrivals <span>→</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="fh-slide" aria-hidden="true">
+            <img src="@Url.Content("~/images/fashionhub-slide-sunlit-dress.jpg")"
+                 alt="Cream dress in warm afternoon light" />
+            <div class="fh-slide-copy">
+                <span>Made for the everyday</span>
+                <h1>A softer kind<br />of statement.</h1>
+                <p>Easy silhouettes for days that unfold slowly.</p>
+                <a asp-controller="Products" asp-action="Dresses" class="fh-cta">
+                    Discover dresses <span>→</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="fh-slide" aria-hidden="true">
+            <img src="@Url.Content("~/images/fashionhub-slide-modern-tailoring.jpg")"
+                 alt="Modern tailoring from the FashionHub Studio collection" />
+            <div class="fh-slide-copy">
+                <span>The studio edit</span>
+                <h1>Modern,<br />by design.</h1>
+                <p>Everyday pieces, chosen with intention.</p>
+                <a asp-controller="Products" asp-action="Index" class="fh-cta">
+                    Shop the collection <span>→</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="fh-slide" aria-hidden="true">
+            <img src="@Url.Content("~/images/fashionhub-autumn-jacket-campaign.jpg")"
+                 alt="FashionHub Autumn/Winter jacket campaign" />
+            <div class="fh-slide-copy">
+                <span>The Autumn / Winter edit</span>
+                <h1>Layers for<br />cooler days.</h1>
+                <p>Warm textures and effortless shapes for the season.</p>
+                <a asp-controller="Products" asp-action="NewArrivals" class="fh-cta">
+                    Explore jackets <span>→</span>
+                </a>
+            </div>
+        </article>
+
+        <article class="fh-slide" aria-hidden="true">
+            <img src="@Url.Content("~/images/fashionhub-cognac-jacket-product.jpg")"
+                 alt="Cognac jacket from the FashionHub seasonal edit" />
+            <div class="fh-slide-copy">
+                <span>FashionHub Studio · Seasonal edit</span>
+                <h1>The Cognac<br />Jacket.</h1>
+                <p>A considered layer for the cooler season.</p>
+                <a asp-controller="Products" asp-action="NewArrivals" class="fh-cta">
+                    Discover the edit <span>→</span>
+                </a>
+            </div>
+        </article>
+
+        <button type="button" class="fh-arrow fh-prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="fh-arrow fh-next" aria-label="Next slide">›</button>
+
+        <div class="fh-slide-status" aria-live="polite">01 <span></span> 05</div>
+
+        <div class="fh-dots" aria-label="Choose a featured slide">
+            <button type="button" class="is-active" aria-label="Show slide 1" aria-current="true"></button>
+            <button type="button" aria-label="Show slide 2" aria-current="false"></button>
+            <button type="button" aria-label="Show slide 3" aria-current="false"></button>
+            <button type="button" aria-label="Show slide 4" aria-current="false"></button>
+            <button type="button" aria-label="Show slide 5" aria-current="false"></button>
+        </div>
+    </div>
+</section>
+         
+
+@{
+    var searchTerm = ViewBag.SearchTerm as string;
+    var searchResults =
+        ViewData["SearchResults"] as List<FashionHub.Models.Product>
+        ?? new List<FashionHub.Models.Product>();
+}
+
+@if (!string.IsNullOrWhiteSpace(searchTerm))
+{
+    <section class="fh-home-search-results"
+             id="homeSearch"
+             aria-label="Search results">
+        <div class="fh-home-search-heading">
+            <span>THE FASHIONHUB EDIT</span>
+            <h2>Search results</h2>
+            <p role="status">
+                @searchResults.Count
+                @(searchResults.Count == 1 ? "product" : "products")
+                found for “@searchTerm”
+            </p>
+        </div>
+
+        <div class="fh-home-results">
+            @foreach (var product in searchResults)
+            {
+                <a asp-controller="Products"
+                   asp-action="Index"
+                   class="fh-home-result">
+                    @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                    {
+                        <img src="@Url.Content(product.ImageUrl.Trim())"
+                             alt="@product.ProductName"
+                             loading="lazy" />
+                    }
+                    <strong>@product.ProductName</strong>
+                    <span>SEK @product.Price.ToString("0.00")</span>
+                </a>
+            }
+        </div>
+
+        @if (searchResults.Count == 0)
+        {
+            <p>No products found. Try another search term.</p>
+        }
+    </section>
+}
+     
+
+
+
+    <div class="fh-benefits" aria-label="Shopping benefits">
+        <div><span class="fh-benefit-icon">✳</span><span><strong>Thoughtfully selected</strong><small>Pieces with staying power</small></span></div>
+        <div><span class="fh-benefit-icon">◇</span><span><strong>Easy, secure checkout</strong><small>A smoother way to shop</small></span></div>
+        <div><span class="fh-benefit-icon">↺</span><span><strong>Easy returns</strong><small>Find the fit that feels right</small></span></div>
+    </div>
+
+    <section class="fh-section fh-categories" id="shop-categories">
+        <div class="fh-section-heading">
+            <div><span class="fh-eyebrow">Find your next favorite</span><h2>Shop by category</h2></div>
+            <a asp-controller="Products" asp-action="Index" class="fh-quiet-link">View all products <span>→</span></a>
+        </div>
+        <div class="fh-category-grid">
+            <a asp-controller="Products" asp-action="Dresses" class="fh-category-card">
+                <img src="@Url.Content("~/images/products/casualdress.jpg")" alt="FashionHub dresses" />
+                <span class="fh-category-caption"><small>01 / THE EDIT</small><strong>Dresses</strong><i>Explore →</i></span>
+            </a>
+            <a asp-controller="Products" asp-action="Bags" class="fh-category-card">
+                <img src="@Url.Content("~/images/products/handbag.jpg")" alt="FashionHub bags" />
+                <span class="fh-category-caption"><small>02 / EVERYDAY ICONS</small><strong>Bags</strong><i>Explore →</i></span>
+            </a>
+            <a asp-controller="Products" asp-action="Shoes" class="fh-category-card">
+                <img src="@Url.Content("~/images/products/casualsneakers.jpg")" alt="FashionHub shoes" />
+                <span class="fh-category-caption"><small>03 / STEP OUT</small><strong>Shoes</strong><i>Explore →</i></span>
+            </a>
+            <a asp-controller="Products" asp-action="Accessories" class="fh-category-card">
+                <img src="@Url.Content("~/images/products/sunglass.jpg")" alt="FashionHub accessories" />
+                <span class="fh-category-caption"><small>04 / FINISHING TOUCHES</small><strong>Accessories</strong><i>Explore →</i></span>
+            </a>
+        </div>
+    </section>
+
+    <section class="fh-featured" id="featured">
+        <div class="fh-section fh-featured-inner">
+            <div class="fh-section-heading">
+                <div><span class="fh-eyebrow">A few good things</span><h2>Current favorites</h2></div>
+                <a asp-controller="Products" asp-action="Index" class="fh-quiet-link">Shop everything <span>→</span></a>
+            </div>
+            <div class="fh-product-grid">
+                <a asp-controller="Products" asp-action="Dresses" class="fh-product-card">
+                    <span class="fh-product-image"><img src="@Url.Content("~/images/products/summerdress.jpg")" alt="Summer dress" /><span class="fh-product-label">THE NEW SEASON</span></span>
+                    <span class="fh-product-details"><strong>Summer dress</strong><small>Light layers, easy days</small></span>
+                </a>
+                <a asp-controller="Products" asp-action="Bags" class="fh-product-card">
+                    <span class="fh-product-image"><img src="@Url.Content("~/images/products/leatherbag.jpg")" alt="Everyday leather bag" /><span class="fh-product-label">EVERYDAY ICON</span></span>
+                    <span class="fh-product-details"><strong>Everyday leather bag</strong><small>A favorite, reimagined</small></span>
+                </a>
+                <a asp-controller="Products" asp-action="Shoes" class="fh-product-card">
+                    <span class="fh-product-image"><img src="@Url.Content("~/images/products/sneakers.jpg")" alt="Classic sneakers" /><span class="fh-product-label">EDITOR'S PICK</span></span>
+                    <span class="fh-product-details"><strong>Classic sneakers</strong><small>Made to go with everything</small></span>
+                </a>
+                <a asp-controller="Products" asp-action="Watches" class="fh-product-card">
+                    <span class="fh-product-image"><img src="@Url.Content("~/images/products/rosegoldwatch.jpg")" alt="Rose gold watch" /><span class="fh-product-label">A LITTLE DETAIL</span></span>
+                    <span class="fh-product-details"><strong>Rose gold watch</strong><small>The finishing touch</small></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="fh-story">
+    <div class="fh-story-mark" aria-hidden="true">FH</div>
+
+    <div class="fh-story-copy">
+        <span class="fh-eyebrow">The FashionHub point of view</span>
+        <h2>Style should feel<br /><em>like you.</em></h2>
+        <p>Less rush, more intention. Discover pieces that make getting dressed feel effortless.</p>
+        <a asp-controller="Products"
+           asp-action="Index"
+           class="fh-story-link">
+            Find your next favorite <span aria-hidden="true">→</span>
+        </a>
+    </div>
+
+    <div class="fh-story-note">
+        FASHIONHUB<br />
+        STYLE, MADE PERSONAL
+    </div>
+</section>
+
+    <section class="fh-newsletter">
+        <span class="fh-eyebrow">A note from FashionHub</span>
+        <h2>Good things, occasionally.</h2>
+        <p>New arrivals and thoughtful edits, delivered with care.</p>
+        <a asp-controller="Products" asp-action="NewArrivals" class="fh-cta">See what's new <span>→</span></a>
+    </section>
+</div>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/fashionhub-home.css"
+          asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/fashionhub-carousel.js"
+            asp-append-version="true"></script>
+}

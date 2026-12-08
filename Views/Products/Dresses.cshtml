@@ -1,0 +1,63 @@
+@model IEnumerable<FashionHub.Models.Product>
+
+@{
+    ViewData["Title"] = "Dresses | FashionHub";
+}
+
+<main class="fh-collections-page">
+    <section class="fh-collection-heading">
+        <span class="fh-collection-eyebrow">The FashionHub edit</span>
+        <h1>Dresses<span>.</span></h1>
+        <p>Find a dress for everyday moments and special occasions.</p>
+    </section>
+
+    <div class="fh-collection-toolbar">
+        <p><strong class="fh-visible-count">@Model.Count()</strong> dresses in this edit</p>
+    </div>
+
+    <section class="fh-collection-grid" aria-label="Dresses">
+        @foreach (var product in Model)
+        {
+            var imagePath = product.ImageUrl?.Trim();
+            var searchText =
+                $"{product.ProductName} {product.Brand} {product.Description} {product.Category?.CategoryName}"
+                .ToLowerInvariant();
+
+            <article class="fh-collection-card" data-search="@searchText">
+                <div class="fh-collection-image-wrap">
+                    @if (!string.IsNullOrWhiteSpace(imagePath))
+                    {
+                        <img src="@Url.Content(imagePath)"
+                             alt="@product.ProductName"
+                             loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>Image unavailable</span>
+                    }
+
+                    <span class="fh-collection-badge">FashionHub edit</span>
+                </div>
+
+                <div class="fh-collection-info">
+                    <div class="fh-collection-title-row">
+                        <h2>@product.ProductName</h2>
+                        <strong>SEK @product.Price.ToString("0.00")</strong>
+                    </div>
+                    <p>@product.Description</p>
+                </div>
+            </article>
+        }
+    </section>
+
+    @if (!Model.Any())
+    {
+        <p>No dresses have been added yet.</p>
+    }
+</main>
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/fashionhub-collections.css"
+          asp-append-version="true" />
+}
