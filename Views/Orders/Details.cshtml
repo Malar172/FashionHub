@@ -60,5 +60,18 @@
         </p>
     }
 
-    <p>No payment has been taken while this order is pending payment.</p>
+   @if (Model.OrderStatus?.StatusName == "Pending payment")
+{
+    <p>No payment has been taken for this order.</p>
+
+    <form asp-controller="Orders"
+          asp-action="StartCheckout"
+          method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="orderId" value="@Model.Id" />
+        <button type="submit" class="btn btn-primary">
+            Pay in Stripe Sandbox
+        </button>
+    </form>
+}
 </div>

@@ -2,6 +2,7 @@ using FashionHub.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using FashionHub.Services;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +23,21 @@ builder.Services.AddRazorPages();
 builder.Services.AddMemoryCache();
 builder.Services.AddHttpClient<FashionHub.Services.CurrencyService>(
     client => client.Timeout = TimeSpan.FromSeconds(5));
+
+builder.Services.AddSingleton<StripeClient>(services =>
+{
+    var configuration = services.GetRequiredService<IConfiguration>();
+    var secretKey = configuration["Stripe:SecretKey"];
+
+    if (string.IsNullOrWhiteSpace(secretKey) ||
+        !secretKey.StartsWith("sk_test_", StringComparison.Ordinal))
+    {
+        throw new InvalidOperationException(
+            "A Stripe sandbox secret key is required in local User Secrets.");
+    }
+
+    return new StripeClient(secretKey);
+});
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

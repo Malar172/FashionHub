@@ -3,6 +3,8 @@ using FashionHub.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Stripe;
+using Stripe.Checkout;
 using System.Security.Claims;
 
 namespace FashionHub.Controllers
@@ -11,10 +13,14 @@ namespace FashionHub.Controllers
     public class OrdersController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly StripeClient _stripeClient;
 
-        public OrdersController(ApplicationDbContext context)
+        public OrdersController(
+            ApplicationDbContext context,
+            StripeClient stripeClient)
         {
             _context = context;
+            _stripeClient = stripeClient;
         }
 
         public async Task<IActionResult> Index()
@@ -32,13 +38,13 @@ namespace FashionHub.Controllers
 
             return View(orders);
         }
+
         public async Task<IActionResult> Details(int id)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (userId == null)
                 return Challenge();
 
-            // Check both the order number AND its owner.
             var order = await _context.Orders
                 .AsNoTracking()
                 .Include(o => o.OrderStatus)
@@ -56,6 +62,87 @@ namespace FashionHub.Controllers
             ViewData["OrderDetails"] = details;
             return View(order);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> StartCheckout(int orderId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (userId == null)
+                return Challenge();
+
+            var order = await _context.Orders
+                .Include(o => o.OrderStatus)
+                .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId);
+
+            if (order == null)
+                return NotFound();
+
+            if (order.OrderStatus?.StatusName != "Pending payment")
+                return BadRequest("This order is not awaiting payment.");
+
+            var details = await _context.OrderDetails
+                .Include(d => d.Product)
+                .Where(d => d.OrderId == order.Id)
+                .ToListAsync();
+
+            if (details.Count == 0 ||
+                details.Any(d => d.Quantity < 1 || d.UnitPrice <= 0))
+            {
+                return BadRequest("The order has no payable items.");
+            }
+
+            var lineItems = details.Select(d => new SessionLineItemOptions
+            {
+                Quantity = d.Quantity,
+                PriceData = new SessionLineItemPriceDataOptions
+                {
+                    Currency = "sek",
+                    UnitAmount = checked((long)decimal.Round(
+                        d.UnitPrice * 100m,
+                        0,
+                        MidpointRounding.AwayFromZero)),
+                    ProductData = new SessionLineItemPriceDataProductDataOptions
+                    {
+                        Name = d.Product?.ProductName
+                            ?? $"Product #{d.ProductId}"
+                    }
+                }
+            }).ToList();
+
+            // Returning to Details does not confirm a payment.
+            var options = new SessionCreateOptions
+            {
+                Mode = "payment",
+                ClientReferenceId = order.Id.ToString(),
+                LineItems = lineItems,
+                SuccessUrl = Url.Action(
+                    "Details",
+                    "Orders",
+                    new { id = order.Id },
+                    Request.Scheme)!,
+                CancelUrl = Url.Action(
+                    "Details",
+                    "Orders",
+                    new { id = order.Id },
+                    Request.Scheme)!
+            };
+
+            var service = new SessionService(_stripeClient);
+            var session = await service.CreateAsync(options);
+
+            if (string.IsNullOrWhiteSpace(session.Id) ||
+                string.IsNullOrWhiteSpace(session.Url))
+            {
+                return StatusCode(502, "Could not start test checkout.");
+            }
+
+            order.StripeCheckoutSessionId = session.Id;
+            await _context.SaveChangesAsync();
+
+            return Redirect(session.Url);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Place()
@@ -64,7 +151,6 @@ namespace FashionHub.Controllers
             if (userId == null)
                 return Challenge();
 
-            // One transaction keeps the order, details, and cart change together.
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
@@ -86,6 +172,7 @@ namespace FashionHub.Controllers
             {
                 TempData["CartMessage"] =
                     "An item is unavailable or exceeds available stock. Review your bag.";
+
                 return RedirectToAction("Index", "Cart");
             }
 
@@ -97,6 +184,7 @@ namespace FashionHub.Controllers
             {
                 TempData["CartMessage"] =
                     "Ordering is temporarily unavailable. Please try again later.";
+
                 return RedirectToAction("Index", "Cart");
             }
 
@@ -109,7 +197,7 @@ namespace FashionHub.Controllers
             };
 
             _context.Orders.Add(order);
-            await _context.SaveChangesAsync(); // Gives the order its Id.
+            await _context.SaveChangesAsync();
 
             foreach (var item in cartItems)
             {
@@ -118,10 +206,10 @@ namespace FashionHub.Controllers
                     OrderId = order.Id,
                     ProductId = item.ProductId,
                     Quantity = item.Quantity,
-                    UnitPrice = item.Product!.Price // Snapshot of today's SEK price.
+                    UnitPrice = item.Product!.Price
                 });
 
-                item.IsDeleted = true; // Clear this user's placed items from the bag.
+                item.IsDeleted = true;
             }
 
             await _context.SaveChangesAsync();

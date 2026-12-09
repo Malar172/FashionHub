@@ -18,5 +18,7 @@ namespace FashionHub.Models
         public int OrderStatusId { get; set; }
 
         public OrderStatus OrderStatus { get; set; }
+
+        public string? StripeCheckoutSessionId { get; set; }
     }
 }
