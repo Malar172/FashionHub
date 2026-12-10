@@ -110,7 +110,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasIndex("ShoppingCartId");
 
-                    b.ToTable("CartDetail");
+                    b.ToTable("CartDetail", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.Category", b =>
@@ -128,7 +128,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Category");
+                    b.ToTable("Category", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.Order", b =>
@@ -156,7 +156,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasIndex("OrderStatusId");
 
-                    b.ToTable("Order");
+                    b.ToTable("Order", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.OrderDetail", b =>
@@ -185,7 +185,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderDetail");
+                    b.ToTable("OrderDetail", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.OrderStatus", b =>
@@ -203,7 +203,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OrderStatus");
+                    b.ToTable("OrderStatus", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.Product", b =>
@@ -245,7 +245,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasIndex("CategoryId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("FashionHub.Models.ShoppingCart", b =>
@@ -273,7 +273,7 @@ namespace FashionHub.Data.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("ShoppingCart");
+                    b.ToTable("ShoppingCart", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
