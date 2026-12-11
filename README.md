@@ -37,16 +37,12 @@ A fashion e-commerce web application for browsing a product catalogue, viewing p
 ## Screenshots
 
 ### Home page
-![FashionHub home page](screenshot_home.png)
-
-### Product catalogue
-![FashionHub product catalogue](screenshot_product.png)
+![FashionHub home page](Screenshot_home.png)
 
 ### Product details
-![FashionHub product details](screenshots/product-details.png)
+![FashionHub product details](Screenshot_product.png)
 
-### Shopping cart
-![FashionHub shopping cart](screenshots/cart.png)
+
 
 ### 1. Get the source
 
