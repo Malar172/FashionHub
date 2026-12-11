@@ -34,6 +34,20 @@ A fashion e-commerce web application for browsing a product catalogue, viewing p
 - Visual Studio, VS Code, or another .NET-compatible editor
 - Stripe test credentials if you want to exercise checkout locally
 
+## Screenshots
+
+### Home page
+![FashionHub home page](screenshot_home.png)
+
+### Product catalogue
+![FashionHub product catalogue](screenshot_product.png)
+
+### Product details
+![FashionHub product details](screenshots/product-details.png)
+
+### Shopping cart
+![FashionHub shopping cart](screenshots/cart.png)
+
 ### 1. Get the source
 
 ```bash
