@@ -42,6 +42,8 @@ A fashion e-commerce web application for browsing a product catalogue, viewing p
 ### Product details
 ![FashionHub product details](Screenshot_product.png)
 
+### Shopping bag
+![FashionHub shopping bag](Screenshot_shoppingbag.png)
 
 
 ### 1. Get the source
