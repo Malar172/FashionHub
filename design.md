@@ -296,4 +296,4 @@ sequenceDiagram
   App->>DB: Set order status to Paid
 ```
 
-The return from Stripe to the order page does not confirm payment. Onl
+The return from Stripe to the order page does not confirm payment. 
