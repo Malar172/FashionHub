@@ -150,4 +150,6 @@ FashionHub/
 
 ## License
 
-No license has been specified. Add a `LICENSE` file before permitting reuse or redistribution.
+MIT License
+
+Copyright (c) 2026 Malarvizhi Raju
