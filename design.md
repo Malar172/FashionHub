@@ -69,22 +69,30 @@ flowchart TD
 
 ## 2. Wireframes
 
-Add your wireframe images to an `images/` folder in this repository, then update the filenames below to match your images.
+Add your wireframe image files to the `images/` folder. Use the exact filenames shown below, or change the paths to match your files.
 
-```markdown
+### Home page
+
 ![Home wireframe](images/wireframe-home.png)
+
+### Product list
+
 ![Product list wireframe](images/wireframe-products.png)
+
+### Product details
+
 ![Product details wireframe](images/wireframe-details.png)
+
+### Shopping bag
+
 ![Shopping bag wireframe](images/wireframe-bag.png)
-```
 
 ### Layout notes
 
-- **Home:** Navigation bar with logo, Home, New Arrivals, Products, Categories, search, account, and shopping bag; hero banner; category tiles; new arrivals grid.
-- **Product list:** Navigation bar, category filter and search, and product cards showing an image, name, price, and a size or add-to-bag option.
-- **Product details:** Product image; category, name, brand, price, description, size selector, colour, stock status, quantity, and Add to Bag button.
-- **Shopping bag:** Items with image, name, size, quantity, and remove option; order summary and Place Order button.
-
+- **Home:** Navigation, hero banner, category tiles, and new arrivals.
+- **Product list:** Search, category filters, and product cards.
+- **Product details:** Product image, description, price, size or colour options, and Add to Bag button.
+- **Shopping bag:** Selected items, sizes, quantities, remove options, and order summary.
 ---
 
 ## 3. Use case diagram
