@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FashionHub — Design diagrams</title>
+<script src="https://g.alicdn.com/code/lib/mermaid/11.5.0/mermaid.min.js"></script>
+<style>
+:root{color-scheme:light;--ink:#172033;--muted:#5c677d;--line:#e3e8f0;--accent:#6d28d9;--bg:#f4f6fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(125deg,#25104b,#7137b8);color:white;padding:44px max(22px,calc((100vw - 1120px)/2)) 38px}
+header .tag{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:700}h1{font-size:clamp(2rem,4vw,3rem);margin:.4rem 0}.sub{max-width:760px;color:#eee4ff;margin:0}
+main{max-width:1120px;margin:30px auto;padding:0 20px 56px}.notice{background:#fff8e7;border:1px solid #f0d999;border-radius:12px;padding:15px 18px;color:#624b14;margin-bottom:22px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 28px #1d2b4410;overflow:hidden}.card h2{font-size:1.35rem;margin:0 0 16px;border-bottom:1px solid var(--line);padding-bottom:12px}.diagram-wrap{overflow:auto;text-align:center;padding:10px 4px;min-height:100px}.mermaid{display:inline-block;min-width:min-content;background:transparent;font-family:inherit}.foot{color:var(--muted);font-size:.9rem;margin-top:22px}
+@media print{body{background:white}.card{break-inside:avoid;box-shadow:none}header{padding:24px}}
+</style></head><body>
+<header><div class="tag">FashionHub · Design documentation</div><h1>Project diagrams</h1><p class="sub">Visual views of the sitemap, use cases, data model, application architecture, and checkout flow.</p></header>
+<main><div class="notice"><strong>Note:</strong> These diagrams are rendered from the design details provided. Before presenting them as the final system design, check that routes, database entities, integrations, and features match the code that is actually implemented.</div>
+<section class="card"><h2>1. Sitemap</h2><div class="diagram-wrap"><pre class="mermaid">flowchart TD
+  H[Home] --&gt; NA[New Arrivals]
+  H --&gt; P[Products]
+  H --&gt; CAT[Categories menu]
+  H --&gt; SR[Search results]
+  H --&gt; C[Cart]
+  H --&gt; LG[Log in / Register]
+  H --&gt; PR[Privacy]
+  CAT --&gt; D[Dresses]
+  CAT --&gt; J[Jackets and Outerwear]
+  CAT --&gt; B[Bags]
+  CAT --&gt; SH[Shoes]
+  CAT --&gt; W[Watches]
+  CAT --&gt; AC[Accessories]
+  P --&gt; PD[Product details]
+  NA --&gt; PD
+  PD --&gt; C
+  C --&gt; L{Logged in?}
+  L -- No --&gt; LG
+  LG --&gt; C
+  L -- Yes --&gt; PL[Place order]
+  PL --&gt; OL[My Orders]
+  OL --&gt; OD[Order details]
+  OD --&gt; ST[Stripe test checkout]
+  ST --&gt; OD
+  LG --&gt; OL
+  LG --&gt; AM[Admin: Manage Products]
+  AM --&gt; CR[Create product]
+  AM --&gt; ED[Edit product]
+  AM --&gt; DL[Delete product]</pre></div></section>
+<section class="card"><h2>2. Use case diagram</h2><div class="diagram-wrap"><pre class="mermaid">flowchart LR
+  G([Guest]) --- U1([Browse products])
+  G --- U2([Search products])
+  G --- U3([View product details])
+  G --- U4([Register])
+  G --- U5([Log in])
+  CU([Customer]) --- U6([Add to cart with size and quantity])
+  CU --- U7([View and edit cart])
+  CU --- U8([Place order])
+  CU --- U9([Pay with Stripe])
+  CU --- U10([View my orders])
+  AD([Admin]) --- U11([Create, edit and delete products])
+  U9 --- ST([Stripe API])
+  U1 --- FR([Frankfurter exchange-rate API])
+  CU -. is a .-&gt; G
+  AD -. is a .-&gt; CU</pre></div></section>
+<section class="card"><h2>3. Class diagram</h2><div class="diagram-wrap"><pre class="mermaid">classDiagram
+  class ApplicationUser {
+    +string Id
+    +string Email
+  }
+  class Category {
+    +int Id
+    +string CategoryName
+  }
+  class Product {
+    +int Id
+    +string ProductName
+    +string Brand
+    +string Description
+    +decimal Price
+    +int Stock
+    +bool IsNewArrival
+    +string ImageUrl
+    +string Sizes
+    +string Color
+    +int CategoryId
+  }
+  class ShoppingCart {
+    +int Id
+    +string UserId
+    +int ProductId
+    +int Quantity
+    +string Size
+    +bool IsDeleted
+  }
+  class Order {
+    +int Id
+    +string UserId
+    +DateTime CreateDate
+    +int OrderStatusId
+    +string StripeCheckoutSessionId
+  }
+  class OrderDetail {
+    +int Id
+    +int OrderId
+    +int ProductId
+    +int Quantity
+    +string Size
+    +decimal UnitPrice
+  }
+  class OrderStatus {
+    +int Id
+    +string StatusName
+  }
+  Category &quot;1&quot; --&gt; &quot;*&quot; Product
+  ApplicationUser &quot;1&quot; --&gt; &quot;*&quot; ShoppingCart
+  Product &quot;1&quot; --&gt; &quot;*&quot; ShoppingCart
+  ApplicationUser &quot;1&quot; --&gt; &quot;*&quot; Order
+  Order &quot;1&quot; --&gt; &quot;*&quot; OrderDetail
+  Product &quot;1&quot; --&gt; &quot;*&quot; OrderDetail
+  OrderStatus &quot;1&quot; --&gt; &quot;*&quot; Order</pre></div></section>
+<section class="card"><h2>4. ER diagram</h2><div class="diagram-wrap"><pre class="mermaid">erDiagram
+  AspNetUsers ||--o{ ShoppingCart : owns
+  AspNetUsers ||--o{ Orders : places
+  Category ||--o{ Products : contains
+  Products ||--o{ ShoppingCart : &quot;added as&quot;
+  Orders ||--|{ OrderDetail : includes
+  Products ||--o{ OrderDetail : &quot;sold as&quot;
+  OrderStatus ||--o{ Orders : describes
+  AspNetUsers {
+    string Id PK
+    string Email
+    string PasswordHash
+  }
+  Category {
+    int Id PK
+    string CategoryName
+  }
+  Products {
+    int Id PK
+    string ProductName
+    string Brand
+    string Description
+    decimal Price
+    int Stock
+    bool IsNewArrival
+    string ImageUrl
+    string Sizes
+    string Color
+    int CategoryId FK
+  }
+  ShoppingCart {
+    int Id PK
+    string UserId FK
+    int ProductId FK
+    int Quantity
+    string Size
+    bool IsDeleted
+  }
+  Orders {
+    int Id PK
+    string UserId FK
+    datetime CreateDate
+    int OrderStatusId FK
+    string StripeCheckoutSessionId
+  }
+  OrderDetail {
+    int Id PK
+    int OrderId FK
+    int ProductId FK
+    int Quantity
+    string Size
+    decimal UnitPrice
+  }
+  OrderStatus {
+    int Id PK
+    string StatusName
+  }</pre></div></section>
+<section class="card"><h2>5. Architecture and integrations</h2><div class="diagram-wrap"><pre class="mermaid">flowchart LR
+  B[Browser] --&gt; CT[Controllers]
+  CT --&gt; V[Razor Views]
+  CT --&gt; M[Models]
+  CT --&gt; CS[CurrencyService]
+  CT --&gt; DB[(Azure SQL via EF Core)]
+  CS --&gt; FR[Frankfurter API]
+  CT --&gt; ST[Stripe API sandbox]
+  ST -. signed webhook .-&gt; CT
+  ID[ASP.NET Core Identity] --&gt; DB
+  CT --- ID</pre></div></section>
+<section class="card"><h2>6. Order and payment flow</h2><div class="diagram-wrap"><pre class="mermaid">sequenceDiagram
+  actor Customer
+  participant App as FashionHub (Orders controller)
+  participant DB as Azure SQL
+  participant Stripe
+  Customer-&gt;&gt;App: Place order from cart
+  App-&gt;&gt;DB: Create Order (Pending payment) and OrderDetails
+  App-&gt;&gt;DB: Mark cart lines as deleted
+  Customer-&gt;&gt;App: Start checkout
+  App-&gt;&gt;Stripe: Create Checkout session
+  Stripe--&gt;&gt;Customer: Hosted payment page
+  Customer-&gt;&gt;Stripe: Pay with test card
+  Stripe--&gt;&gt;App: Signed webhook (payment confirmed)
+  App-&gt;&gt;DB: Set order status to Paid</pre></div></section>
+<p class="foot">Tip: You can save or print this page as a PDF from your browser. To add the diagrams to GitHub, put this file in your repository and link it from README.md.</p></main>
+<script>mermaid.initialize({startOnLoad:true,theme:'default',securityLevel:'strict',flowchart:{curve:'basis',htmlLabels:true},sequence:{showSequenceNumbers:true}});</script>
+</body></html>
