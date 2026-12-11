@@ -120,15 +120,28 @@
     </button>
 </form>
 
-    @if (User.Identity?.IsAuthenticated == true)
+   @if (User.Identity?.IsAuthenticated == true)
 {
-    <span class="fh-account-label">My Account</span>
-<a asp-controller="Orders"
-   asp-action="Index"
-   class="fh-orders-link"
-   title="View your orders">
-    My Orders
-</a>
+    @if (User.IsInRole("Admin"))
+    {
+        <span class="fh-account-label">@User.Identity?.Name (Admin)</span>
+        <a asp-controller="Products"
+           asp-action="AdminProducts"
+           class="fh-orders-link"
+           title="Manage products">
+            Manage Products
+        </a>
+    }
+    else
+    {
+        <span class="fh-account-label">My Account</span>
+        <a asp-controller="Orders"
+           asp-action="Index"
+           class="fh-orders-link"
+           title="View your orders">
+            My Orders
+        </a>
+    }
     <form asp-area="Identity"
           asp-page="/Account/Logout"
           asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })"
@@ -147,12 +160,13 @@
         </a>
     }
 
-   
-   <a asp-controller="Cart"
+ <a asp-controller="Cart"
    asp-action="Index"
+   class="fh-cart-link"
    title="Shopping Bag"
    aria-label="View shopping bag">
     <i class="fas fa-bag-shopping"></i>
+    <span class="fh-cart-badge">@await Component.InvokeAsync("CartCount")</span>
 </a>
 </div>
         </div>

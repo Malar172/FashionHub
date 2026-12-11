@@ -1,0 +1,85 @@
+﻿@model FashionHub.Models.Product
+
+@{
+    ViewData["Title"] = $"{Model.ProductName} | FashionHub";
+    var imagePath = Model.ImageUrl?.Trim();
+    var sizes = (Model.Sizes ?? "")
+        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+
+<div class="container py-5">
+    <a asp-controller="Products" asp-action="Index" class="d-inline-block mb-4">
+        ← Back to products
+    </a>
+
+    <div class="row g-5">
+        <div class="col-12 col-md-6">
+            <div class="fh-detail-image">
+                @if (!string.IsNullOrWhiteSpace(imagePath))
+                {
+                    <img src="@Url.Content(imagePath)" alt="@Model.ProductName" />
+                }
+                else
+                {
+                    <span>Image unavailable</span>
+                }
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+            <p class="fh-detail-category">@(Model.Category?.CategoryName ?? "FashionHub")</p>
+            <h1 class="fh-detail-title">@Model.ProductName</h1>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Brand))
+            {
+                <p class="text-muted">By @Model.Brand</p>
+            }
+
+            <p class="fh-detail-price">SEK @Model.Price.ToString("0.00")</p>
+            <p class="fh-detail-description">@Model.Description</p>
+
+            @if (Model.Stock > 0)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post">
+                    <input type="hidden" name="productId" value="@Model.Id" />
+
+                    @if (sizes.Length > 0)
+                    {
+                        <p class="fh-label">Size</p>
+                        <div class="fh-sizes">
+                            @for (var i = 0; i < sizes.Length; i++)
+                            {
+                                <input type="radio" id="size-@i" name="size"
+                                       value="@sizes[i]" @(i == 0 ? "checked" : "") />
+                                <label for="size-@i">@sizes[i]</label>
+                            }
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(Model.Color))
+                    {
+                        <p class="fh-label">Color: <span>@Model.Color</span></p>
+                        <span class="fh-swatch" style="background:@Model.Color"></span>
+                    }
+
+                    <p class="fh-stock">In stock</p>
+
+                    <p class="fh-label">Quantity</p>
+                    <input type="number" name="quantity" value="1"
+                           min="1" max="@Model.Stock" class="fh-qty" />
+
+                    <button type="submit" class="fh-detail-button">Add to cart</button>
+                </form>
+            }
+            else
+            {
+                <p class="text-muted">Out of stock</p>
+                <button type="button" class="fh-detail-button" disabled>Out of stock</button>
+            }
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/fashionhub-product-details.css" asp-append-version="true" />
+}

@@ -31,67 +31,87 @@
     </section>
 
     <div class="fh-catalog-toolbar">
-       
+
         <span class="fh-sort-note">Curated for right now</span>
     </div>
+
     @if (TempData["CartMessage"] is string cartMessage)
-{
-    <div class="alert alert-info" role="status">
-        @cartMessage
-    </div>
-}
+    {
+        <div class="alert alert-info" role="status">
+            @cartMessage
+        </div>
+    }
+
     <section class="fh-product-grid" id="productGrid" aria-label="FashionHub products">
         @foreach (var product in Model)
-{
-    var imagePath = product.ImageUrl?.Trim();
-    var searchText = $"{product.ProductName} {product.Brand} {product.Description} {product.Category?.CategoryName}";
+        {
+            var imagePath = product.ImageUrl?.Trim();
+            var searchText = $"{product.ProductName} {product.Brand} {product.Description} {product.Category?.CategoryName}";
+            var hasSizes = !string.IsNullOrWhiteSpace(product.Sizes);
 
-    <article class="fh-product-card" data-search="@searchText.ToLowerInvariant()">
-        <div class="fh-product-image-wrap">
-            @if (!string.IsNullOrWhiteSpace(imagePath))
-            {
-                <img class="fh-product-image"
-                     src="@Url.Content(imagePath)"
-                     alt="@product.ProductName"
-                     loading="lazy" />
-            }
-            else
-            {
-                <span>Image unavailable</span>
-            }
+            <article class="fh-product-card" data-search="@searchText.ToLowerInvariant()">
+                <div class="fh-product-image-wrap">
+                    @if (!string.IsNullOrWhiteSpace(imagePath))
+                    {
+                        <img class="fh-product-image"
+                             src="@Url.Content(imagePath)"
+                             alt="@product.ProductName"
+                             loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>Image unavailable</span>
+                    }
 
-            <span class="fh-product-badge">
-                @(product.Category?.CategoryName ?? "FashionHub")
-            </span>
-        </div>
+                    <span class="fh-product-badge">
+                        @(product.Category?.CategoryName ?? "FashionHub")
+                    </span>
+                </div>
 
-        <div class="fh-product-info">
-            <div class="fh-product-title-row">
-               <h2>@product.ProductName</h2>
-    <span class="fh-product-price">
-        SEK @product.Price.ToString("0.00")
-    </span>
-</div>
+                <div class="fh-product-info">
+                    <div class="fh-product-title-row">
+                        <h2>
+                            <a asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                                @product.ProductName
+                            </a>
+                        </h2>
+                        <span class="fh-product-price">
+                            SEK @product.Price.ToString("0.00")
+                        </span>
+                    </div>
 
-@if (eurRate.HasValue)
-{
-    <small class="fh-eur-price">
-        Approx. EUR @((product.Price * eurRate.Value).ToString("0.00"))
-    </small>
-}
+                    @if (eurRate.HasValue)
+                    {
+                        <small class="fh-eur-price">
+                            Approx. EUR @((product.Price * eurRate.Value).ToString("0.00"))
+                        </small>
+                    }
 
-<p>@product.Description</p>
-            <form asp-controller="Cart" asp-action="Add" method="post">
-    @Html.AntiForgeryToken()
-    <input type="hidden" name="productId" value="@product.Id" />
-    <button type="submit" disabled="@(product.Stock < 1)">
-        @(product.Stock < 1 ? "Out of stock" : "Add to cart")
-    </button>
-</form>
-        </div>
-    </article>
-}
-       
+                    <p>@product.Description</p>
+
+                    @if (product.Stock < 1)
+                    {
+                        <button type="button" disabled>Out of stock</button>
+                    }
+                    else if (hasSizes)
+                    {
+                        <a class="fh-select-size"
+                           asp-controller="Products" asp-action="Details" asp-route-id="@product.Id">
+                            Select size
+                        </a>
+                    }
+                    else
+                    {
+                        <form asp-controller="Cart" asp-action="Add" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@product.Id" />
+                            <button type="submit">Add to cart</button>
+                        </form>
+                    }
+                </div>
+            </article>
+        }
+
     </section>
     <p class="fh-no-results" id="noResults" hidden>No pieces found. Try another search.</p>
     <section class="fh-catalog-note">
@@ -106,5 +126,5 @@
 }
 @section Scripts {
     <script src="~/js/fashionhub-products.js" asp-append-version="true"></script>
-    
+
 }

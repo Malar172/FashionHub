@@ -19,7 +19,10 @@ namespace FashionHub.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Add(int productId)
+        public async Task<IActionResult> Add(
+            int productId,
+            int quantity = 1,
+            string? size = null)
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             if (userId == null)
@@ -38,9 +41,50 @@ namespace FashionHub.Controllers
                 return RedirectToAction("Index", "Products");
             }
 
+            if (quantity < 1)
+                quantity = 1;
+
+            // Validate the size against the sizes saved for this product
+            var availableSizes = (product.Sizes ?? "")
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+            if (availableSizes.Length > 0)
+            {
+                var chosen = availableSizes.FirstOrDefault(s =>
+                    string.Equals(s, size?.Trim(), StringComparison.OrdinalIgnoreCase));
+
+                if (chosen == null)
+                {
+                    TempData["CartMessage"] = "Please choose a size.";
+                    return RedirectToAction("Details", "Products", new { id = productId });
+                }
+
+                size = chosen;
+            }
+            else
+            {
+                size = null;
+            }
+
+            // Stock is shared by all sizes of the same product
+            var totalInCart = await _context.ShoppingCarts
+                .Where(c => c.UserId == userId &&
+                            c.ProductId == productId &&
+                            !c.IsDeleted)
+                .SumAsync(c => c.Quantity);
+
+            if (totalInCart + quantity > product.Stock)
+            {
+                TempData["CartMessage"] = "No more stock is available.";
+                return RedirectToAction("Index", "Products");
+            }
+
+            // Same product AND same size = same cart line
             var cartItem = await _context.ShoppingCarts
                 .FirstOrDefaultAsync(c =>
-                    c.UserId == userId && c.ProductId == productId);
+                    c.UserId == userId &&
+                    c.ProductId == productId &&
+                    c.Size == size);
 
             if (cartItem == null)
             {
@@ -48,7 +92,8 @@ namespace FashionHub.Controllers
                 {
                     UserId = userId,
                     ProductId = productId,
-                    Quantity = 1,
+                    Quantity = quantity,
+                    Size = size,
                     IsDeleted = false
                 });
             }
@@ -56,13 +101,7 @@ namespace FashionHub.Controllers
             {
                 var currentQuantity = cartItem.IsDeleted ? 0 : cartItem.Quantity;
 
-                if (currentQuantity >= product.Stock)
-                {
-                    TempData["CartMessage"] = "No more stock is available.";
-                    return RedirectToAction("Index", "Products");
-                }
-
-                cartItem.Quantity = currentQuantity + 1;
+                cartItem.Quantity = currentQuantity + quantity;
                 cartItem.IsDeleted = false;
             }
 
@@ -86,6 +125,8 @@ namespace FashionHub.Controllers
 
             return View(items);
         }
+
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UpdateQuantity(int cartItemId, int quantity)
@@ -140,3 +181,4 @@ namespace FashionHub.Controllers
         }
     }
 }
+

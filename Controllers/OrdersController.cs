@@ -104,8 +104,10 @@ namespace FashionHub.Controllers
                         MidpointRounding.AwayFromZero)),
                     ProductData = new SessionLineItemPriceDataProductDataOptions
                     {
-                        Name = d.Product?.ProductName
-                            ?? $"Product #{d.ProductId}"
+                        Name = (d.Product?.ProductName ?? $"Product #{d.ProductId}")
+                            + (string.IsNullOrWhiteSpace(d.Size)
+                                ? ""
+                                : $" (Size {d.Size})")
                     }
                 }
             }).ToList();
@@ -206,6 +208,7 @@ namespace FashionHub.Controllers
                     OrderId = order.Id,
                     ProductId = item.ProductId,
                     Quantity = item.Quantity,
+                    Size = item.Size,
                     UnitPrice = item.Product!.Price
                 });
 

@@ -23,5 +23,11 @@ namespace FashionHub.Models
         public int CategoryId { get; set; }
 
         public Category? Category { get; set; }
+        // Models/Product.cs: add
+        public string? Sizes { get; set; }   // e.g. "XS,S,M,L,XL"
+        public string? Color { get; set; }   // e.g. "White"
+
+        
+        
     }
 }

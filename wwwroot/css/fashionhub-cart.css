@@ -224,3 +224,9 @@
         background: #b85b51;
         color: #fff;
     }
+
+.fh-cart-item-size {
+    margin: 4px 0 10px;
+    font-size: 14px;
+    color: #67594f;
+}

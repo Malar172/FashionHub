@@ -41,6 +41,18 @@
     </div>
 
     <div class="mb-3">
+        <label>Sizes</label>
+        <input asp-for="Sizes" class="form-control" placeholder="XS,S,M,L,XL" />
+        <div class="form-text">Separate sizes with commas. Leave empty for products without sizes.</div>
+    </div>
+
+    <div class="mb-3">
+        <label>Colour</label>
+        <input asp-for="Color" class="form-control" placeholder="Black" />
+        <div class="form-text">Use an English colour name, such as Black, White, Red or Navy.</div>
+    </div>
+
+    <div class="mb-3">
         <label>Category</label>
         <select asp-for="CategoryId" class="form-control">
 
@@ -53,6 +65,7 @@
 
         </select>
     </div>
+
     <div class="form-check mb-3">
         <input asp-for="IsNewArrival" class="form-check-input" />
         <label asp-for="IsNewArrival" class="form-check-label">

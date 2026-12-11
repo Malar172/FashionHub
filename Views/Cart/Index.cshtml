@@ -62,8 +62,27 @@
                                 FASHIONHUB COLLECTION
                             </span>
 
-                            <h2>@(product?.ProductName ?? "Product unavailable")</h2>
+                            <h2>
+                                @if (product != null)
+                                {
+                                    <a asp-controller="Products"
+                                       asp-action="Details"
+                                       asp-route-id="@product.Id"
+                                       style="color:inherit;text-decoration:none;">
+                                        @product.ProductName
+                                    </a>
+                                }
+                                else
+                                {
+                                    @:Product unavailable
+                                }
+                            </h2>
                             <p>@(product?.Brand ?? "")</p>
+
+                            @if (!string.IsNullOrWhiteSpace(item.Size))
+                            {
+                                <p class="fh-cart-item-size">Size: <strong>@item.Size</strong></p>
+                            }
 
                             <div class="fh-cart-item-detail">
                                 <form asp-controller="Cart"

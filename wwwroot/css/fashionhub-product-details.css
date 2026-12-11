@@ -1,0 +1,128 @@
+﻿body {
+}
+.fh-detail-image {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f4ebdd;
+    color: #786a5b;
+}
+
+    .fh-detail-image img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.fh-detail-category {
+    color: #a07848;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.fh-detail-title {
+    margin: 12px 0;
+    color: #1f1b1a;
+    font: 400 clamp(26px, 3vw, 38px) Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    line-height: 1.2;
+}
+
+.fh-detail-price {
+    margin: 16px 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e4dccf;
+    color: #1f1b1a;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.fh-detail-description {
+    max-width: 480px;
+    color: #67594f;
+    line-height: 1.8;
+}
+
+.fh-label {
+    margin: 22px 0 8px;
+    font-size: 13px;
+    color: #67594f;
+}
+
+.fh-sizes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+    .fh-sizes input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .fh-sizes label {
+        min-width: 46px;
+        padding: 10px 12px;
+        text-align: center;
+        border: 1px solid #ddd3c4;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .fh-sizes input:checked + label {
+        border: 2px solid #1f1b1a;
+    }
+
+    .fh-sizes input:focus-visible + label {
+        outline: 2px solid #a07848;
+    }
+
+.fh-swatch {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid #1f1b1a;
+    outline: 2px solid #fff;
+    outline-offset: -5px;
+}
+
+.fh-stock {
+    margin-top: 16px;
+    color: #6b8e5a;
+    font-size: 13px;
+}
+
+.fh-qty {
+    width: 90px;
+    padding: 8px;
+    border: 1px solid #ddd3c4;
+}
+
+.fh-detail-button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 16px;
+    border: 0;
+    background: #1f1b1a;
+    color: #fffaf4;
+    cursor: pointer;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+    .fh-detail-button:hover:not(:disabled) {
+        background: #3a322f;
+    }
+
+    .fh-detail-button:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }

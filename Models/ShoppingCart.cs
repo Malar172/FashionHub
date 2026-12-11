@@ -18,5 +18,7 @@ namespace FashionHub.Models
         public int Quantity { get; set; }
 
         public bool IsDeleted { get; set; } = false;
+
+        public string? Size { get; set; }
     }
 }
